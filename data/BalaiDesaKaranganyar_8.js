@@ -1,0 +1,1 @@
+var json_BalaiDesaKaranganyar_8 = {"type":"FeatureCollection","name":"BalaiDesaKaranganyar_8","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Nama":"Balai Desa Karanganyar"},"geometry":{"type":"Point","coordinates":[109.211203304681277,-7.459343288079674]}}]}

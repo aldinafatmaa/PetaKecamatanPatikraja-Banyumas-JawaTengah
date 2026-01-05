@@ -1,0 +1,1 @@
+var json_BalaiDesaKedungwuluhKidul_10 = {"type":"FeatureCollection","name":"BalaiDesaKedungwuluhKidul_10","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"14","Nama":"Balai Desa Kedungwuluh Kidul"},"geometry":{"type":"Point","coordinates":[109.205904439726922,-7.473140345911173]}}]}

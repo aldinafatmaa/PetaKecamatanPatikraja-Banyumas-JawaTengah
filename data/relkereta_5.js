@@ -1,0 +1,1 @@
+var json_relkereta_5 = {"type":"FeatureCollection","name":"relkereta_5","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"fid":"1","id":"1","Panjang":"300m"},"geometry":{"type":"MultiLineString","coordinates":[[[109.21145897463164,-7.453667148449663],[109.212870543445035,-7.458832044554558]]]}}]}

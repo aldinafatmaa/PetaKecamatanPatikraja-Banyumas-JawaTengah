@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Kecamatan Patikraja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .stat-number {
+      font-family: 'DM Sans', sans-serif;
+    }
+    
+    /* Video Background Fixed */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+    }
+    
+    .video-background video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+    
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(233, 213, 255, 0.85),
+        rgba(243, 232, 255, 0.85),
+        rgba(255, 255, 255, 0.90)
+      );
+    }
+    
+    /* Content Container */
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+    
+    .hero-gradient {
+      background: transparent;
+      position: relative;
+      overflow: visible;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #7c3aed;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .fade-in-left {
+      animation: fadeInLeft 0.8s ease-out forwards;
+    }
+    
+    .zoom-in {
+      animation: zoomIn 1s ease-out forwards;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+    }
+
+    #typing-text::after {
+      content: "|";
+      margin-left: 4px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="h-full w-full">
+  <!-- Video Background Fixed -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="images/vidbanyumas.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Content Wrapper -->
+  <div id="app" class="content-wrapper min-h-screen w-full overflow-auto">
+
+    <!-- Navbar -->
+    <nav class="glass-card shadow-md fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center space-x-2">
+            <img
+              src="images/logoo.png"
+              alt="Logo Kabupaten Banyumas"
+              class="w-8 h-8 object-contain"
+            />
+            <span class="font-bold text-lg text-purple-700">
+              Kabupaten Banyumas
+            </span>
+          </div>
+          <div class="flex space-x-8">
+            <a href="index.html" class="nav-link active text-gray-700 hover:text-purple-700 font-medium">Beranda</a>
+            <a href="kecamatan.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Kecamatan</a>
+            <a href="desa.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Desa</a>
+            <a href="tentang.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Tentang</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="pt-24">
+      <div class="hero-gradient py-16 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Hero Section -->
+          <div class="text-center zoom-in mb-12">
+            <svg class="w-24 h-24 mx-auto mb-6 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <h1 
+              id="typing-text"
+              class="text-5xl font-bold text-purple-900 mb-4">
+            </h1>
+            <p class="text-xl text-purple-700 mb-8">Portal Informasi & Peta Interaktif Wilayah Kabupaten Banyumas</p>
+          </div>
+
+          <!-- Sambutan Card -->
+          <div class="glass-card rounded-2xl p-8 max-w-4xl mx-auto mt-12 fade-in-up">
+            <div class="flex items-center mb-4">
+              <svg class="w-12 h-12 text-purple-600 mr-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 2.5l6 5.5v7h-3v-5H9v5H6v-7l6-5.5z"/>
+              </svg>
+              <h2 class="text-2xl font-bold text-purple-900">Informasi Kecamatan Patikraja</h2>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              Patikraja (Hanacaraka: ꦥꦠꦶꦏꦿꦗ ) adalah sebuah kecamatan di Kabupaten Banyumas, 
+              Provinsi Jawa Tengah, Indonesia. Jumlah penduduk Kecamatan Patikraja pada tahun 2023 
+              adalah sebanyak 62.391 Jiwa terdiri dari 31.274 Laki-laki dan 31.117 Perempuan. 
+              Kecamatan ini masuk dalam wilayah perkotaan Purwokerto. Kecamatan Patikraja termasuk 
+              kecamatan yang strategis karena lokasinya yang berada dekat dengan pusat kabupaten 
+              selain itu juga dilintasi oleh jalan nasional yang menghubungkan jalan nasional pantai 
+              utara jawa (Pantura) dan jalur selatan maupun jalan provinsi lintas tengah yang menghubungkan 
+              Kabupaten Banyumas dengan Kabupaten Purbalingga, Kabupaten Banjarnegara, Kabupaten Wonosobo dan 
+              Kabupaten Temanggung. Pusat pemerintahan Kecamatan Patikraja berada di Desa Notog. 
+              Kecamatan Patikraja juga dilintasi jalur kereta api dengan sebuah terowongan yaitu 
+              Terowongan Notog dan stasiun terbesarnya yaitu Stasiun Notog.
+            </p>
+          </div>
+
+          <!-- Profil Camat -->
+          <div class="max-w-4xl mx-auto mt-16">
+            <div class="glass-card rounded-2xl p-8 fade-in-left">
+              <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                  <img
+                    src="images/camat.jpg"
+                    alt="Foto Camat Patikraja"
+                    class="w-32 h-32 rounded-full object-cover border-4 border-purple-500 shadow-lg"
+                  />
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                  <h3 class="text-2xl font-bold text-purple-900 mb-2">Kepala Camat</h3>
+                  <p class="text-xl text-purple-700 font-semibold mb-4">Bapak Andiono, S.T., M.Eng</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistik -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-16">
+            <div class="glass-card rounded-xl p-6 text-center card-hover fade-in-up" style="animation-delay: 0.1s;">
+              <svg class="w-12 h-12 mx-auto mb-4 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              </svg>
+              <div class="stat-number text-4xl font-bold text-purple-900 mb-2">43,23</div>
+              <p class="text-gray-600">Luas Wilayah (km²)</p>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center card-hover fade-in-up" style="animation-delay: 0.2s;">
+              <svg class="w-12 h-12 mx-auto mb-4 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+              <div class="stat-number text-4xl font-bold text-purple-900 mb-2">62.391</div>
+              <p class="text-gray-600">Total Penduduk</p>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center card-hover fade-in-up" style="animation-delay: 0.3s;">
+              <svg class="w-12 h-12 mx-auto mb-4 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+              </svg>
+              <div class="stat-number text-4xl font-bold text-purple-900 mb-2">13</div>
+              <p class="text-gray-600">Jumlah Desa</p>
+            </div>
+          </div>
+
+          <!-- Visi & Misi -->
+          <div class="max-w-6xl mx-auto mt-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Box Visi -->
+              <div class="glass-card rounded-2xl p-8 card-hover fade-in-up" style="animation-delay: 0.1s;">
+                <div class="flex items-center mb-4">
+                  <svg class="w-10 h-10 text-purple-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                  </svg>
+                  <h3 class="text-2xl font-bold text-purple-900">Visi</h3>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-6">
+                  <p class="text-gray-700 leading-relaxed">
+                    Maju, Adil Makmur dan Mandiri," 
+                  </p>
+                </div>
+              </div>
+
+              <!-- Box Misi -->
+              <div class="glass-card rounded-2xl p-8 card-hover fade-in-up" style="animation-delay: 0.2s;">
+                <div class="flex items-center mb-4">
+                  <svg class="w-10 h-10 text-purple-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                  </svg>
+                  <h3 class="text-2xl font-bold text-purple-900">Misi</h3>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-6">
+                  <ul class="text-gray-700 leading-relaxed space-y-2">
+                    <li>mewujudkan pelayanan publik profesional dan bersih, 
+                      didukung oleh misi daerah seperti meningkatkan pertumbuhan ekonomi pertanian
+                      dan non-pertanian, serta meningkatkan kualitas pelayanan publik secara umum</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Galeri Foto Kecamatan Patikraja -->
+          <div class="max-w-6xl mx-auto mt-16">
+            <!-- Judul dengan Icon -->
+            <div class="flex items-center justify-center mb-8 fade-in-up">
+              <svg class="w-10 h-10 text-purple-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+              <h2 class="text-3xl font-bold text-purple-900">Kecamatan Patikraja</h2>
+            </div>
+
+            <!-- Grid Foto Horizontal -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- Foto 1 -->
+              <div class="glass-card rounded-xl overflow-hidden card-hover fade-in-up" style="animation-delay: 0.1s;">
+                <div class="bg-purple-100">
+                  <img 
+                    src="images/aktivitasmasyarakat.jpeg" 
+                    alt="Foto Wilayah Kecamatan Patikraja 1"
+                    class="w-full h-64 object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Foto 2 -->
+              <div class="glass-card rounded-xl overflow-hidden card-hover fade-in-up" style="animation-delay: 0.2s;">
+                <div class="bg-purple-100">
+                  <img 
+                    src="images/kantor.jpg" 
+                    alt="Foto Wilayah Kecamatan Patikraja 2"
+                    class="w-full h-64 object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Foto 3 -->
+              <div class="glass-card rounded-xl overflow-hidden card-hover fade-in-up" style="animation-delay: 0.3s;">
+                <div class="bg-purple-100">
+                  <img 
+                    src="images/royong.jpg" 
+                    alt="Foto Wilayah Kecamatan Patikraja 3"
+                    class="w-full h-64 object-cover"
+                  />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Daftar Desa -->
+          <div class="max-w-5xl mx-auto mt-16">
+            <h2 class="text-3xl font-bold text-purple-900 text-center mb-8 fade-in-up">Daftar Desa</h2>
+            <div id="desa-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Akan diisi oleh JavaScript -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-purple-900 text-white py-8 mt-16 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-sm">© 2026 Kecamatan Patikraja. Kabupaten Banyumas.</p>
+        <p class="text-xs mt-2 text-purple-200">Sistem Informasi Geografis Wilayah Administratif</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="h-full">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,45 +7,25 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      box-sizing: border-box;
-    }
-    
     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
       font-family: 'Inter', sans-serif;
     }
     
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Poppins', sans-serif;
-    }
-    
-    .stat-number {
-      font-family: 'DM Sans', sans-serif;
-    }
-    
-    .hero-gradient {
-      background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 50%, #ffffff 100%);
-      position: relative;
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
       overflow: hidden;
     }
     
-    .hero-gradient::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-image: 
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 92, 246, 0.03) 2px, rgba(139, 92, 246, 0.03) 4px),
-        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 92, 246, 0.03) 2px, rgba(139, 92, 246, 0.03) 4px);
-      opacity: 0.5;
-    }
-    
     .glass-card {
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
     
     .nav-link {
@@ -69,163 +49,135 @@
       width: 100%;
     }
     
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .fade-in-up {
-      animation: fadeInUp 0.8s ease-out forwards;
-    }
-    
-    .card-hover {
-      transition: all 0.3s ease;
-    }
-    
-    .card-hover:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
-    }
-    
-    .map-container {
-      background: #f8fafc;
-      border: 2px solid #e9d5ff;
-      border-radius: 12px;
-      min-height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    
-    .map-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      min-height: 500px;
-    }
-    
     .dropdown-custom {
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237c3aed'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      background-size: 1.5em 1.5em;
-      padding-right: 2.5rem;
+      background-position: right 0.5rem center;
+      background-size: 1em 1em;
+      padding-right: 1.75rem;
+      min-width: 140px;
     }
     
-    .accordion-content {
-      max-height: 0;
+    /* Container untuk konten di bawah navbar */
+    .content-container {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 64px);
       overflow: hidden;
-      transition: max-height 0.3s ease-out;
     }
     
-    .accordion-content.show {
-      max-height: 300px;
-      transition: max-height 0.3s ease-in;
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+    
+    .map-frame.active {
+      display: block;
+    }
+    
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 50%, #ffffff 100%);
+    }
+    
+    .placeholder.hidden {
+      display: none;
+    }
+
+    /* Animasi fade in */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .map-frame.active {
+      animation: fadeIn 0.3s ease-in;
     }
   </style>
 </head>
-<body class="h-full w-full">
-  <div id="app" class="h-full w-full overflow-auto">
-    <!-- Navbar -->
-    <nav class="glass-card shadow-md fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <div class="flex items-center space-x-2">
-            <img
-              src="images/logoo.png"
-              alt="Logo Kabupaten Banyumas"
-              class="w-8 h-8 object-contain"
-            />
-            <span class="font-bold text-lg text-purple-700">
-              Kabupaten Banyumas
-            </span>
+<body>
+  <!-- Navbar - Fixed di atas dengan z-index tinggi -->
+  <nav class="glass-card fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <img src="images/logoo.png" alt="Logo Kabupaten Banyumas" class="w-8 h-8 object-contain" />
+          <span class="font-bold text-lg text-purple-700">Kabupaten Banyumas</span>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Beranda</a>
+          <a href="kecamatan.html">Peta Kecamatan</a>
+          <div class="relative flex items-center">
+            <select id="desaSelect" class="dropdown-custom px-3 py-1.5 border border-purple-300 rounded-md focus:outline-none focus:border-purple-500 text-gray-700 font-medium text-sm bg-white cursor-pointer hover:bg-purple-50 transition-colors">
+              <option value="" disabled selected hidden>Peta Desa</option>
+              <option value="menudesakdw.html">Desa Kedungwringin</option> 
+              <option value="menudesapegalongan.html">Desa Pegalongan</option>
+              <option value="menudesakedungwuluh.html">Desa Kedungwuluh Kidul</option>
+              <option value="menudesakaranganyar.html">Desa Karanganyar</option>
+            </select>
           </div>
-          <div class="flex space-x-8">
-            <a href="index.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Beranda</a>
-            <a href="kecamatan.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Kecamatan</a>
-            <a href="desa.html" class="nav-link active text-gray-700 hover:text-purple-700 font-medium">Peta Desa</a>
-            <a href="tentang.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Tentang</a>
-          </div>
+          <a href="tentang.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Tentang</a>
         </div>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <!-- Main Content -->
-    <main class="pt-24">
-      <div class="hero-gradient py-16 min-h-screen">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 class="text-4xl font-bold text-purple-900 text-center mb-8 fade-in-up">Peta Administrasi Desa</h1>
-          
-          <div class="glass-card rounded-2xl p-8 fade-in-up">
-            <div class="mb-6">
-              <label class="block text-gray-700 font-semibold mb-2">Pilih Desa:</label>
-              <select id="desa-selector" class="dropdown-custom w-full md:w-96 px-4 py-3 border-2 border-purple-300 rounded-lg focus:outline-none focus:border-purple-500 text-gray-700 font-medium">
-                <option value="">-- Pilih Desa --</option>
-              </select>
-            </div>
-
-            <div id="desa-content" class="hidden">
-              <h2 id="selected-desa-name" class="text-2xl font-bold text-purple-900 mb-4"></h2>
-              
-              <div class="map-container mb-6" id="map-container">
-                <div id="map-placeholder" class="text-center">
-                  <svg class="w-20 h-20 mx-auto text-purple-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                  </svg>
-                  <p class="text-gray-600">Peta Administrasi <span id="map-desa-name"></span></p>
-                </div>
-                <iframe id="map-iframe" class="hidden" title="Peta Desa"></iframe>
-              </div>
-
-              <!-- Accordion Informasi Desa -->
-              <div class="bg-white rounded-lg border-2 border-purple-200 overflow-hidden">
-                <button id="accordion-button" class="w-full px-6 py-4 bg-purple-50 hover:bg-purple-100 transition-colors duration-200 flex items-center justify-between">
-                  <div class="flex items-center">
-                    <svg class="w-6 h-6 text-purple-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                    </svg>
-                    <h3 class="text-lg font-semibold text-purple-900">Informasi Desa</h3>
-                  </div>
-                  <svg id="accordion-icon" class="w-5 h-5 text-purple-600 transform transition-transform duration-200" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M7 10l5 5 5-5z"/>
-                  </svg>
-                </button>
-                <div id="accordion-content" class="accordion-content">
-                  <div class="px-6 py-4 bg-white">
-                    <div class="text-gray-700 space-y-3">
-                      <p><span class="font-semibold text-purple-900"></span> <span id="info-luas"></span></p>
-                      <p><span class="font-semibold text-purple-900">Kepala Desa:</span> <span id="info-kepala"></span></p>
-                      <p><span class="font-semibold text-purple-900">Jumlah RT:</span> <span id="info-rt"></span></p>
-                      <p><span class="font-semibold text-purple-900">Jumlah RW:</span> <span id="info-rw"></span></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+  <!-- Container konten di bawah navbar -->
+  <div class="content-container">
+    <!-- Placeholder -->
+    <div id="placeholder" class="placeholder">
+      <div class="text-center">
+        <svg class="w-24 h-24 mx-auto text-purple-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <p class="text-xl text-gray-600 font-medium">Pilih Desa dari menu di atas untuk menampilkan peta</p>
       </div>
-    </main>
+    </div>
 
-    <!-- Footer -->
-    <footer class="bg-purple-900 text-white py-8 mt-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-sm">© 2026 Kecamatan Patikraja. Kabupaten Banyumas.</p>
-        <p class="text-xs mt-2 text-purple-200">Sistem Informasi Geografis Wilayah Administratif</p>
-      </div>
-    </footer>
+    <!-- Full Screen Map -->
+    <iframe id="mapFrame" class="map-frame" title="Peta Desa"></iframe>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    const select = document.getElementById('desaSelect');
+    const iframe = document.getElementById('mapFrame');
+    const placeholder = document.getElementById('placeholder');
+
+    select.addEventListener('change', function() {
+      const selectedFile = this.value;
+      
+      if (selectedFile) {
+        // Tampilkan iframe dan sembunyikan placeholder
+        iframe.src = selectedFile;
+        iframe.classList.add('active');
+        placeholder.classList.add('hidden');
+      } else {
+        // Sembunyikan iframe dan tampilkan placeholder
+        iframe.src = '';
+        iframe.classList.remove('active');
+        placeholder.classList.remove('hidden');
+      }
+    });
+
+    // Reset dropdown jika user navigate kembali ke halaman ini
+    window.addEventListener('load', function() {
+      select.value = '';
+      iframe.classList.remove('active');
+      placeholder.classList.remove('hidden');
+    });
+  </script>
 </body>
 </html>

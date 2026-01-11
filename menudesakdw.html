@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Desa Kedungwringin - Web GIS Patikraja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    
+/* ===== NAV LINK ===== */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+/* underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #7c3aed;
+  transition: width 0.3s ease;
+}
+
+/* desktop */
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-custom {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237c3aed'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1em 1em;
+  padding-right: 2rem;
+  min-width: 140px;
+}
+
+/* ============================= */
+/* ===== RESPONSIVE MOBILE ===== */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+  /* nav link mobile */
+  .nav-link {
+    width: 100%;
+    padding: 0.75rem 0;
+  }
+
+  /* underline full width (karena no hover di HP) */
+  .nav-link::after {
+    bottom: 0;
+  }
+
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* dropdown mobile */
+  .dropdown-custom {
+    width: 100%;
+    min-width: unset;
+  }
+}
+    
+    #map-fullscreen {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 64px);
+      border: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="glass-card shadow-md fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <img
+            src="images/logoo.png"
+            alt="Logo Kabupaten Banyumas"
+            class="w-8 h-8 object-contain"
+          />
+          <span class="font-bold text-lg text-purple-700">
+            Kabupaten Banyumas
+          </span>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Beranda</a>
+          <a href="kecamatan.html"class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Kecamatan</a>
+          <div class="relative flex items-center">
+            <select id="desaSelect" class="dropdown-custom px-3 py-1.5 border border-purple-300 rounded-md focus:outline-none focus:border-purple-500 text-gray-700 font-medium text-sm bg-white cursor-pointer hover:bg-purple-50 transition-colors">
+              <option value="" disabled selected hidden>Desa Kedungwringin</option>
+              <option value="menudesakdw.html">Desa Kedungwringin</option> 
+              <option value="menudesapegalongan.html">Desa Pegalongan</option>
+              <option value="menudesakedungwuluh.html">Desa Kedungwuluh Kidul</option>
+              <option value="menudesakaranganyar.html">Desa Karanganyar</option>
+            </select>
+          </div>
+          <a href="tentang.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full Screen Map -->
+  <iframe id="map-fullscreen" src="petadesakdw.html" title="Peta Administrasi Desa Kedungwringin"></iframe>
+
+  <script>
+    // Dropdown Navigation
+    const desaSelect = document.getElementById('desaSelect');
+    
+    desaSelect.addEventListener('change', function() {
+      const selectedFile = this.value;
+      if (selectedFile) {
+        window.location.href = selectedFile;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -67,7 +67,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-7.541743508584134,109.08996941085589],[-7.390749637541838,109.35974134748724]]);
+        }).fitBounds([[-7.511135149238634,109.14530517348047],[-7.435639430450266,109.2801911417965]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -160,7 +160,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.4,
                 fillColor: 'rgba(0,204,194,1.0)',
                 interactive: true,
             }
@@ -211,6 +211,201 @@
 
         function style_DesaKecamatanPatikraja_2_0(feature) {
             switch(String(feature.properties['NAMOBJ'])) {
+                case 'Desa Karanganyar':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(205,107,216,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Karangendep':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(115,211,125,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Kedungrandu':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(232,138,141,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Kedungwringin':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(237,190,159,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Kedungwuluh Kidul':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(142,191,224,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Kedungwuluh Lor':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(200,183,250,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Notog':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(246,152,196,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Patikraja':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(229,180,223,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Pegalongan':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(237,213,105,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Sawangan Wetan':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(229,153,228,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Sidabowa':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(207,232,133,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Sokawera Kidul':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(209,165,229,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Desa Wlahar Kulon':
+                    return {
+                pane: 'pane_DesaKecamatanPatikraja_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 0.6,
+                fillColor: 'rgba(156,229,227,1.0)',
+                interactive: true,
+            }
+                    break;
                 default:
                     return {
                 pane: 'pane_DesaKecamatanPatikraja_2',
@@ -221,203 +416,8 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(39,171,232,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Desa Sawangan Wetan':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(161,246,250,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Desa Sokawera Kidul':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(130,215,223,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Karanganyar':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(250,211,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Karangendep':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(205,85,209,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Kedungrandu':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(251,154,153,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Kedungwringin':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(131,216,239,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Kedungwuluh Kidul':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(221,147,250,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Kedungwuluh Lor':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(245,255,195,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Notog':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(118,221,181,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Patikraja':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(156,139,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Pegalongan':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(101,163,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Sidabowa':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,231,201,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Wlahar Kulon':
-                    return {
-                pane: 'pane_DesaKecamatanPatikraja_2',
-                opacity: 1,
-                color: 'rgba(161,161,161,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(253,206,234,1.0)',
+                fillOpacity: 0.6,
+                fillColor: 'rgba(141,208,109,1.0)',
                 interactive: true,
             }
                     break;
@@ -1023,7 +1023,7 @@
             {label: '<img src="legend/TempatIbadahKec_5.png" /> TempatIbadahKec', layer: layer_TempatIbadahKec_5},
             {label: '<img src="legend/FasyankesKec_4.png" /> FasyankesKec', layer: layer_FasyankesKec_4},
             {label: '<img src="legend/FaskesKdw_3.png" /> FaskesKdw', layer: layer_FaskesKdw_3},]},
-            {label: 'DesaKecamatanPatikraja<br /><table><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_0.png" /></td><td></td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaSawanganWetan1.png" /></td><td>Desa Sawangan Wetan</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaSokaweraKidul2.png" /></td><td>Desa Sokawera Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Karanganyar3.png" /></td><td>Karanganyar</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Karangendep4.png" /></td><td>Karangendep</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Kedungrandu5.png" /></td><td>Kedungrandu</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Kedungwringin6.png" /></td><td>Kedungwringin</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_KedungwuluhKidul7.png" /></td><td>Kedungwuluh Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_KedungwuluhLor8.png" /></td><td>Kedungwuluh Lor</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Notog9.png" /></td><td>Notog</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Patikraja10.png" /></td><td>Patikraja</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Pegalongan11.png" /></td><td>Pegalongan</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_Sidabowa12.png" /></td><td>Sidabowa</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_WlaharKulon13.png" /></td><td>Wlahar Kulon</td></tr></table>', layer: layer_DesaKecamatanPatikraja_2},
+            {label: 'DesaKecamatanPatikraja<br /><table><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKaranganyar0.png" /></td><td>Desa Karanganyar</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKarangendep1.png" /></td><td>Desa Karangendep</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKedungrandu2.png" /></td><td>Desa Kedungrandu</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKedungwringin3.png" /></td><td>Desa Kedungwringin</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKedungwuluhKidul4.png" /></td><td>Desa Kedungwuluh Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaKedungwuluhLor5.png" /></td><td>Desa Kedungwuluh Lor</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaNotog6.png" /></td><td>Desa Notog</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaPatikraja7.png" /></td><td>Desa Patikraja</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaPegalongan8.png" /></td><td>Desa Pegalongan</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaSawanganWetan9.png" /></td><td>Desa Sawangan Wetan</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaSidabowa10.png" /></td><td>Desa Sidabowa</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaSokaweraKidul11.png" /></td><td>Desa Sokawera Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_DesaWlaharKulon12.png" /></td><td>Desa Wlahar Kulon</td></tr><tr><td style="text-align: center;"><img src="legend/DesaKecamatanPatikraja_2_13.png" /></td><td></td></tr></table>', layer: layer_DesaKecamatanPatikraja_2},
             {label: '<img src="legend/Kecamatan_1.png" /> Kecamatan', layer: layer_Kecamatan_1},
             {label: "Google Maps", layer: layer_GoogleMaps_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
@@ -1051,6 +1051,19 @@
                 }
         });
         setBounds();
+        var i = 0;
+        layer_DesaKecamatanPatikraja_2.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #9c546e; font-size: 7pt; font-weight: bold; font-family: \'Rockwell Extra Bold\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DesaKecamatanPatikraja_2'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
         var i = 0;
         layer_FaskesKdw_3.eachLayer(function(layer) {
             var context = {
@@ -1135,7 +1148,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['Nama'] !== null?String('<div style="color: #976262; font-size: 7pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['Nama']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_KantorPemerintahan_9'});
+            layer.bindTooltip((layer.feature.properties['Nama'] !== null?String('<div style="color: #ffffff; font-size: 7pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['Nama']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_KantorPemerintahan_9'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -1163,15 +1176,15 @@
         } else {
             document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
         }
-        resetLabels([layer_Kecamatan_1,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
+        resetLabels([layer_Kecamatan_1,layer_DesaKecamatanPatikraja_2,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
         map.on("zoomend", function(){
-            resetLabels([layer_Kecamatan_1,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
+            resetLabels([layer_Kecamatan_1,layer_DesaKecamatanPatikraja_2,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_Kecamatan_1,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
+            resetLabels([layer_Kecamatan_1,layer_DesaKecamatanPatikraja_2,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_Kecamatan_1,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
+            resetLabels([layer_Kecamatan_1,layer_DesaKecamatanPatikraja_2,layer_FaskesKdw_3,layer_FasyankesKec_4,layer_TempatIbadahKec_5,layer_TempatIbadahKdw_6,layer_PendidikanKdw_7,layer_PendidikanKec_8,layer_KantorPemerintahan_9]);
         });
         </script>
     </body>

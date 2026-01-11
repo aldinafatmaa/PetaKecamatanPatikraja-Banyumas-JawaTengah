@@ -78,27 +78,74 @@
       backdrop-filter: blur(10px);
       border: 1px solid rgba(139, 92, 246, 0.2);
     }
-    
-    .nav-link {
-      position: relative;
-      transition: color 0.3s ease;
-    }
-    
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #7c3aed;
-      transition: width 0.3s ease;
-    }
-    
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-    }
+/* ===== NAV LINK ===== */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0;
+}
+
+/* underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #7c3aed;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-custom {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237c3aed'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1em 1em;
+  padding-right: 2rem;
+  min-width: 140px;
+}
+
+/* ============================= */
+/* ===== RESPONSIVE AREA ======= */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+  /* nav container (kalau pakai flex) */
+  .navbar,
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* nav link mobile */
+  .nav-link {
+    width: 100%;
+    padding: 0.75rem 0;
+  }
+
+  /* underline jadi full width */
+  .nav-link::after {
+    bottom: 0;
+  }
+
+  /* dropdown full width */
+  .dropdown-custom {
+    width: 100%;
+    min-width: unset;
+  }
+
+}
+
     
     @keyframes fadeInUp {
       from {
@@ -192,10 +239,18 @@
               Kabupaten Banyumas
             </span>
           </div>
-          <div class="flex space-x-8">
+          <div class="flex items-center space-x-6">
             <a href="index.html" class="nav-link active text-gray-700 hover:text-purple-700 font-medium">Beranda</a>
             <a href="kecamatan.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Kecamatan</a>
-            <a href="desa.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Peta Desa</a>
+            <div class="relative flex items-center">
+              <select id="desaSelect" class="dropdown-custom px-3 py-1.5 border border-purple-300 rounded-md focus:outline-none focus:border-purple-500 text-gray-700 font-medium text-sm bg-white cursor-pointer hover:bg-purple-50 transition-colors">
+                <option value="" disabled selected hidden>Peta Desa</option>
+                <option value="menudesakdw.html">Desa Kedungwringin</option> 
+                <option value="menudesapegalongan.html">Desa Pegalongan</option>
+                <option value="menudesakedungwuluh.html">Desa Kedungwuluh Kidul</option>
+                <option value="menudesakaranganyar.html">Desa Karanganyar</option>
+              </select>
+            </div>
             <a href="tentang.html" class="nav-link text-gray-700 hover:text-purple-700 font-medium">Tentang</a>
           </div>
         </div>
@@ -228,7 +283,7 @@
               <h2 class="text-2xl font-bold text-purple-900">Informasi Kecamatan Patikraja</h2>
             </div>
             <p class="text-gray-700 leading-relaxed">
-              Patikraja (Hanacaraka: ꦥꦠꦶꦏꦿꦗ ) adalah sebuah kecamatan di Kabupaten Banyumas, 
+              Patikraja adalah sebuah kecamatan di Kabupaten Banyumas, 
               Provinsi Jawa Tengah, Indonesia. Jumlah penduduk Kecamatan Patikraja pada tahun 2023 
               adalah sebanyak 62.391 Jiwa terdiri dari 31.274 Laki-laki dan 31.117 Perempuan. 
               Kecamatan ini masuk dalam wilayah perkotaan Purwokerto. Kecamatan Patikraja termasuk 
@@ -301,7 +356,7 @@
                 </div>
                 <div class="bg-purple-50 rounded-lg p-6">
                   <p class="text-gray-700 leading-relaxed">
-                    Maju, Adil Makmur dan Mandiri," 
+                    "Maju, Adil Makmur dan Mandiri" 
                   </p>
                 </div>
               </div>
@@ -316,7 +371,7 @@
                 </div>
                 <div class="bg-purple-50 rounded-lg p-6">
                   <ul class="text-gray-700 leading-relaxed space-y-2">
-                    <li>mewujudkan pelayanan publik profesional dan bersih, 
+                    <li>Mewujudkan pelayanan publik profesional dan bersih, 
                       didukung oleh misi daerah seperti meningkatkan pertumbuhan ekonomi pertanian
                       dan non-pertanian, serta meningkatkan kualitas pelayanan publik secara umum</li>
                   </ul>
@@ -333,7 +388,7 @@
               <svg class="w-10 h-10 text-purple-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
               </svg>
-              <h2 class="text-3xl font-bold text-purple-900">Kecamatan Patikraja</h2>
+              <h2 class="text-3xl font-bold text-purple-900">Galeri Kecamatan Patikraja</h2>
             </div>
 
             <!-- Grid Foto Horizontal -->
@@ -396,6 +451,17 @@
     </footer>
   </div>
 
+  <script>
+    // Dropdown Navigation
+    const desaSelect = document.getElementById('desaSelect');
+    
+    desaSelect.addEventListener('change', function() {
+      const selectedFile = this.value;
+      if (selectedFile) {
+        window.location.href = selectedFile;
+      }
+    });
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
